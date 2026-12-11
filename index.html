@@ -1,1 +1,119 @@
-a
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mercado Vivo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR Y MENÚ DE ATAJOS -->
+  <header class="top-bar">
+    <div class="brand">Mercado Vivo</div>
+    <nav class="nav-menu">
+      <button class="nav-btn" onclick="mostrarAlerta('Sección Inicio en construcción')">Inicio</button>
+      <button class="nav-btn" id="nav-descubrir" onclick="cambiarPantalla('descubrir')">Descubrir</button>
+      <button class="nav-btn active" id="nav-comprar" onclick="cambiarPantalla('comprar')">Comprar</button>
+      <button class="nav-btn" onclick="mostrarAlerta('Sección Ajustes en construcción')">Ajustes</button>
+      <button class="nav-btn" id="nav-anuncios" onclick="cambiarPantalla('anuncios')">Anuncios</button>
+    </nav>
+    <div class="user-greeting">😊 Hola, usuario</div>
+  </header>
+
+  <main class="container">
+
+    <!-- ================= PANTALLA 1: COMPRAR (Compradores mayores) ================= -->
+    <section id="pantalla-comprar" class="screen active">
+      <h1 class="screen-title">Menú: Comprar</h1>
+
+      <div class="card-box">
+        <!-- Fila de buscador y carrito -->
+        <div class="search-row">
+          <input type="text" id="buscador" class="search-input" placeholder="Buscar producto o puesto..." onkeyup="filtrarProductos()">
+          <button class="cart-icon-btn" onclick="verCarrito()" title="Ver carrito">
+            🛒 <span id="badge-carrito">9</span>
+          </button>
+        </div>
+
+        <!-- Lista de productos -->
+        <div id="lista-productos" class="product-list">
+          <!-- Se genera desde script.js -->
+        </div>
+      </div>
+
+      <!-- Barra flotante del carrito -->
+      <div class="floating-cart">
+        <span>Carrito: <strong id="cart-count">9</strong> elementos (<strong id="cart-total">10,90</strong>)</span>
+        <button class="btn-accent" onclick="verCarrito()">Ver</button>
+      </div>
+    </section>
+
+    <!-- ================= PANTALLA 2: DESCUBRIR (Vecinos / Visitantes) ================= -->
+    <section id="pantalla-descubrir" class="screen">
+      <h1 class="screen-title">Menú: Descubrir</h1>
+
+      <div class="fairs-grid">
+        <!-- Tarjeta Feria 1 (Izquierda) -->
+        <article class="fair-card">
+          <div class="fair-cover">
+            <span>🌿 Feria Agroecológica del Parque</span>
+          </div>
+          <div class="fair-body">
+            <p class="fair-date">De 11/11 al 12/12</p>
+            <ul class="fair-rules">
+              <li>✔ Acceso libre</li>
+              <li>✔ Estacionamiento</li>
+              <li>✔ Se permiten mascotas</li>
+            </ul>
+          </div>
+          <div class="fair-footer">
+            <span class="status-text">Disponible</span>
+            <button class="btn-accent" onclick="mostrarAlerta('Feria Agroecológica del Parque\nHorario: 8:00 am - 6:00 pm\nUbicación: Parque Central')">Ver más detalles</button>
+          </div>
+        </article>
+
+        <!-- Tarjeta Feria 2 (Derecha) -->
+        <article class="fair-card">
+          <div class="fair-cover">
+            <span>🧺 Feria Artesanal y Vecinal</span>
+          </div>
+          <div class="fair-body">
+            <p class="fair-date">De 11/11 al 12/12</p>
+            <ul class="fair-rules">
+              <li>✔ Acceso libre</li>
+              <li>✔ Estacionamiento</li>
+              <li>✔ Se permiten mascotas</li>
+            </ul>
+          </div>
+          <div class="fair-footer">
+            <span class="status-text">Disponible</span>
+            <button class="btn-accent" onclick="mostrarAlerta('Feria Artesanal y Vecinal\nHorario: 9:00 am - 7:00 pm\nUbicación: Plaza Mayor')">Ver más detalles</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= PANTALLA 3: ANUNCIOS (Vendedores) ================= -->
+    <section id="pantalla-anuncios" class="screen">
+      <h1 class="screen-title">Menú: Anuncios</h1>
+
+      <div class="card-box">
+        <!-- Cabecera del cuadro de anuncios -->
+        <div class="ads-header">
+          <h2>Anuncios</h2>
+          <button class="btn-add-circle" onclick="agregarAnuncio()" title="Nuevo anuncio">+</button>
+        </div>
+
+        <!-- Cuadro interior con lista de anuncios -->
+        <div id="lista-anuncios" class="ads-inner-box">
+          <!-- Se genera desde script.js -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
